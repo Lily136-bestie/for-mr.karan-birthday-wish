@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Wish For You ✨</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background: #ffeef2; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; color: #4a4a4a; }
+        .phone-frame { width: 100%; max-width: 400px; height: 100vh; max-height: 850px; background: #ffffff; box-shadow: 0 8px 32px rgba(255, 182, 193, 0.4); border-radius: 24px; overflow: hidden; position: relative; display: flex; flex-direction: column; border: 4px solid #ffb6c1; }
+        .step { display: none; width: 100%; height: 100%; padding: 30px; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: absolute; top: 0; left: 0; }
+        .step.active { display: flex; }
+        h1 { color: #ff5e7e; margin-bottom: 15px; font-size: 24px; font-weight: bold; }
+        p { font-size: 16px; line-height: 1.5; color: #666; margin-bottom: 20px; }
+        
+        /* Buttons */
+        .btn { background: #ff5e7e; color: white; border: none; padding: 12px 28px; font-size: 16px; font-weight: bold; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 94, 126, 0.3); transition: transform 0.2s; }
+        .btn:active { transform: scale(0.95); }
+
+        /* Timer Screen */
+        .timer-box { font-size: 28px; font-weight: bold; color: #ff5e7e; background: #fff0f3; padding: 15px 25px; border-radius: 15px; border: 2px dashed #ffb6c1; margin: 20px 0; }
+        .heart-icon { font-size: 60px; animation: pulse 1.2s infinite; margin-bottom: 10px; cursor: pointer; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+        /* Candle Screen */
+        .candle-container { position: relative; width: 60px; height: 120px; background: #ffb6c1; border-radius: 8px; margin: 30px 0; }
+        .flame { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); width: 20px; height: 25px; background: #ff9d00; border-radius: 50% 50% 20% 20%; animation: flicker 0.1s infinite alternate; cursor: pointer; }
+        @keyframes flicker { 0% { transform: translateX(-50%) scale(1); } 100% { transform: translateX(-50%) scale(1.1) skewX(5deg); } }
+
+        /* Balloon Screen */
+        .balloon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 20px 0; width: 100%; }
+        .balloon { background: #ff7b93; height: 90px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; display: flex; justify-content: center; align-items: center; color: white; font-weight: bold; font-size: 24px; cursor: pointer; position: relative; box-shadow: inset -5px -5px 10px rgba(0,0,0,0.1); animation: float 3s infinite ease-in-out alternate; }
+        .balloon::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid #ff7b93; }
+        .balloon.popped { background: transparent !important; box-shadow: none; border: 2px dashed #ffb6c1; color: #ff5e7e; animation: none; }
+        .balloon.popped::after { display: none; }
+        
+        /* Gift Screen */
+        .gift-box { font-size: 80px; cursor: pointer; margin: 20px 0; transition: transform 0.2s; }
+        .gift-box:hover { transform: scale(1.1); }
+        .lens-reveal { display: none; font-size: 70px; margin: 20px 0; animation: bounce 1s infinite alternate; }
+        @keyframes bounce { 0% { transform: translateY(0); } 100% { transform: translateY(-15px); } }
+
+        /* Runaway Yes/No Screen */
+        .button-choice-container { position: relative; width: 100%; height: 150px; margin-top: 20px; }
+        #btn-yes { position: absolute; left: 25%; top: 40%; transform: translate(-50%, -50%); z-index: 10; }
+        #btn-no { position: absolute; left: 75%; top: 40%; transform: translate(-50%, -50%); background: #9b9b9b; box-shadow: none; transition: all 0.1s ease; z-index: 10; }
+
+        /* Final Letter Screen */
+        .letter-wrap { background: #fff5f7; border: 2px solid #ffb6c1; padding: 20px; border-radius: 15px; width: 100%; max-height: 400px; overflow-y: auto; text-align: left; box-shadow: inset 0 0 10px rgba(255,182,193,0.2); }
+        .letter-text { font-size: 15px; line-height: 1.6; color: #5a5a5a; white-space: pre-line; }
+        .end-icons { font-size: 45px; margin-top: 20px; display: flex; gap: 20px; justify-content: center; }
+    </style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+    <div class="step active" id="step-1">
+        <div class="heart-icon">🔒💝</div>
+        <h1>A Special Surprise Awaits...</h1>
+        <p>This path unlocks strictly on 3rd October at midnight!</p>
+        <div class="timer-box" id="countdown-clock">00:00:00:00</div>
+        <button class="btn" onclick="checkTimerOrSkip()">Unlock Craft ✨</button>
+    </div>
+
+    <div class="step" id="step-2">
+        <h1>✨ Happy Birthday Karan! ✨</h1>
+        <p>Make a wish and click the flame to blow out the candle!</p>
+        <div class="candle-container">
+            <div class="flame" id="candle-flame" onclick="blowCandle()"></div>
+        </div>
+    </div>
+
+    <div class="step" id="step-3">
+        <h1>Pop the Birthday Balloons 🎈</h1>
+        <p>Tap each balloon to discover the secret words inside!</p>
+        <div class="balloon-grid">
+            <div class="balloon" id="b1" onclick="popBalloon('b1', 'Y')">🎈</div>
+            <div class="balloon" id="b2" onclick="popBalloon('b2', 'U')">🎈</div>
+            <div class="balloon" id="b3" onclick="popBalloon('b3', 'R')">🎈</div>
+            <div class="balloon" id="b4" onclick="popBalloon('b4', 'S')">🎈</div>
+        </div>
+        <h2 id="balloon-message" style="color:#ff5e7e; min-height:30px; margin-top:10px;"></h2>
+        <button class="btn" id="balloon-next" style="display:none; margin-top:15px;" onclick="nextStep(4)">Continue 👉</button>
+    </div>
+
+    <div class="step" id="step-4">
+        <h1>You have a package! 🎁</h1>
+        <p>Tap the gift box below to open it up!</p>
+        <div class="gift-box" id="gift" onclick="openGift()">🎁</div>
+        <div class="lens-reveal" id="lens">🔍✨</div>
+        <p id="gift-text" style="font-weight:bold; color:#ff5e7e;"></p>
+        <button class="btn" id="gift-next" style="display:none;" onclick="nextStep(5)">Ready for the Letter? 💌</button>
+    </div>
+
+    <div class="step" id="step-5">
+        <h1>Are you completely ready for the final letter? 🤔</h1>
+        <p>Think carefully before clicking your choice!</p>
+        <div class="button-choice-container">
+            <button class="btn" id="btn-yes" onclick="nextStep(6)">Yes! 🥰</button>
+            <button class="btn" id="btn-no" onmouseover="runAwayNo()" onclick="runAwayNo()">No 😢</button>
+        </div>
+    </div>
+
+    <div class="step" id="step-6">
+        <h1>Our Bond 🌸</h1>
+        <div class="letter-wrap">
+            <div class="letter-text">
+                To my Best Friend & Best Best Friend,
+
+                Happy 18th Birthday, Karan! 🎉
+
+                You are genuinely one of the sweetest, most loyal, and amazing human beings I have ever met. Having you as my best friend means everything to me. 
+
+                You are so special to me, and our bond is something I truly treasure. Thank you for always being you, for being so incredibly supportive, and for bringing so much light into my life. 
+
+                I hope this year brings you all the immense happiness, success, and love you deserve. Have an absolutely unforgettable and magical day! ✨
+            </div>
+        </div>
+        <div class="end-icons">🎂 🌸 ✨</div>
+    </div>
+
+</div>
+
+<script>
+    // 1. Countdown Setup for Oct 3
+    const targetDate = new Date("October 3, 2026 00:00:00").getTime();
+    
+    function updateClock() {
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+        
+        if (diff <= 0) {
+            document.getElementById("countdown-clock").innerHTML = "00:00:00:00";
+            return;
+        }
+        
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        
+        document.getElementById("countdown-clock").innerHTML = 
+            `${days}d ${hours}h ${mins}m ${secs}s`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function nextStep(stepNum) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById(`step-${stepNum}`).classList.add('active');
+    }
+
+    function checkTimerOrSkip() {
+        // System bypass so it can be previewed or unlocked whenever clicked
+        nextStep(2);
+    }
+
+    // 2. Candle Blow
+    function blowCandle() {
+        document.getElementById("candle-flame").style.display = "none";
+        alert("✨ Wish made! Let's check out your birthday surprises...");
+        nextStep(3);
+    }
+
+    // 3. Balloons Logic
+    let poppedCount = 0;
+    function popBalloon(id, letter) {
+        let b = document.getElementById(id);
+        if(!b.classList.contains('popped')) {
+            b.classList.add('popped');
+            b.innerText = letter;
+            poppedCount++;
+            if(poppedCount === 4) {
+                document.getElementById("balloon-message").innerText = "✨ You are so very special! ✨";
+                document.getElementById("balloon-next").style.display = "inline-block";
+            }
+        }
+    }
+
+    // 4. Gift Box Open
+    function openGift() {
+        document.getElementById("gift").style.display = "none";
+        document.getElementById("lens").style.display = "block";
+        document.getElementById("gift-text").innerText = "You unlocked a special birthday Lens! 🔍✨";
+        document.getElementById("gift-next").style.display = "inline-block";
+    }
+
+    // 5. Runaway No Button
+    function runAwayNo() {
+        let noBtn = document.getElementById("btn-no");
+        // Move the button around randomly inside the container boundaries
+        let newTop = Math.floor(Math.random() * 75) + 10;
+        let newLeft = Math.floor(Math.random() * 75) + 10;
+        noBtn.style.top = newTop + "%";
+        noBtn.style.left = newLeft + "%";
+    }
+</script>
+
+</body>
+</html>
